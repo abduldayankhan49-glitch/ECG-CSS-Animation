@@ -1,0 +1,46 @@
+body {
+  margin: 0;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+
+.ecg {
+  width: 500px;
+  height: 100px;
+}
+
+
+.line {
+  fill: none;
+  stroke: red;
+  stroke-width: 2;
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: draw 3s linear infinite;
+}
+
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+
+.dot {
+  fill: red;
+  offset-path: path("M0,50 L50,50 L70,20 L90,80 L110,50 L150,50 L170,40 L190,60 L210,50 L250,50 L270,30 L290,70 L310,50 L500,50");
+  offset-distance: 0%;
+  animation: moveDot 3s linear infinite;
+}
+
+
+@keyframes moveDot {
+  to {
+    offset-distance: 100%;
+  }
+}
